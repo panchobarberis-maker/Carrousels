@@ -1,0 +1,7 @@
+{
+  "cover":     {"title": "FMLA Retaliation", "subtitle": "Caring for your family should never cost you your career.", "photo": "EVAN LANGE/assets/evan-writing.jpg"},
+  "situation": {"label": "THE SITUATION", "text": "You took approved medical leave to care for a sick family member. When you came back, your role was “restructured.”", "note": "Slowly you were left out of projects, passed over, and pushed toward the door.", "photo": "EVAN LANGE/assets/evan-desk.jpg"},
+  "point":     {"label": "THE LAW", "title": "The Family and Medical Leave Act guarantees your right to return to the same or an equivalent position.", "note": "Your job was supposed to be waiting for you.", "photo": "EVAN LANGE/assets/evan-phone.jpg"},
+  "evidence":  {"label": "YOUR RIGHTS", "title": "Taking FMLA leave cannot legally be held against you in any employment decision.", "note": "Not a demotion. Not a layoff. Not a bad review.", "photo": "EVAN LANGE/assets/evan-meeting.jpg"},
+  "cta":       {"label": "WE CAN HELP", "title": "If this sounds familiar, The Lange Firm wants to hear your story.", "note": "Contact us for a consultation.", "button": "CONTACT US TODAY", "photo": "EVAN LANGE/assets/evan-signing.jpg"}
+}
