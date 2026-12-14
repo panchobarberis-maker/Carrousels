@@ -10,6 +10,8 @@ const path = require('path');
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.resolve(html), { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.ready || null);
+  page.on('pageerror', e => console.error('PAGE ERROR', e.message));
   const only = process.env.STILLS; // e.g. "2,9,13" -> write PNG stills instead
   if (only) {
     for (const s of only.split(',')) {
