@@ -424,15 +424,18 @@ function text(t){
   flipIn($('h6c'),t,34.5);flipIn($('h6d'),t,35.75);
 }
 
+/* corner avatar windows (HeyGen digital twin is composited later with ffmpeg) */
+const AVW=[[0,4.1],[21.2,27.1],[31.1,35.9]];
+function avOn(t){let v=0;for(const [a,b] of AVW){v=Math.max(v,Math.min(eio(pr(t,a-.35,.45)),1-eio(pr(t,b-.1,.45))));}if(t<0.1)v=1;return v;}
 function render(t){
   C.setTransform(1,0,0,1,0,0);bg(t);
   for(let i=0;i<SC.length;i++){const [a,b]=SC[i];
     const en=i===0?1:eo(pr(t,a-.3,.6)),ex=i===SC.length-1?0:ein(pr(t,b-.3,.6));const op=Math.min(en,1-ex);
     const el=$('h'+(i+1));el.style.opacity=op;el.style.visibility=op<=0.001?'hidden':'visible';
-    el.firstElementChild.style.transform=`translateZ(${(1-en)*-600+ex*600}px) rotateX(${Math.cos(t*.38+i)*2}deg) rotateY(${Math.sin(t*.45+i)*3}deg)`;
+    el.firstElementChild.style.transform=(i===5?`translateX(${-165*avOn(t)}px) scale(${1-.15*avOn(t)}) `:'')+`translateZ(${(1-en)*-600+ex*600}px) rotateX(${Math.cos(t*.38+i)*2}deg) rotateY(${Math.sin(t*.45+i)*3}deg)`;
     if(op<=0.001)continue;
     C.save();C.globalAlpha=op;const dx=(1-en)*700-ex*700;const z=lerp(1.06,1,eo(pr(t,a,(b-a))));
-    C.translate(540+dx,1300);C.scale(z,z);C.translate(-540,-1300);if(i<5){C.translate(540,1010);C.scale(1.4,1.4);C.translate(-540,-1010);}DRAW[i](t);C.restore();}
+    C.translate(540+dx,1300);C.scale(z,z);C.translate(-540,-1300);if(i<5){const av=avOn(t);C.translate(540-115*av,1010);C.scale(1.4*(1-.13*av),1.4*(1-.13*av));C.translate(-540,-1010);}DRAW[i](t);C.restore();}
   fx(t);text(t);
   $('logo').style.opacity=clamp(pr(t,0,.5));
 }
