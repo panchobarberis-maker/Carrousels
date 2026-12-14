@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=DM+Sans:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1B2B4A;--navy-dk:#0B1424;--gold:#C9A84C;--gold-lt:#E2C97E;--bronze:#9B6820;--white:#F0F4FF;--muted:rgba(220,228,255,.82)}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy-dk);font-family:'DM Sans',sans-serif;color:var(--white)}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#24375c 0%,#15223b 45%,#080f1c 100%)}
+.layer{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 45%}
+.floor{position:absolute;left:50%;top:1250px;width:4000px;height:3000px;margin-left:-2000px;
+  transform-origin:50% 0;transform:rotateX(80deg);
+  background-image:linear-gradient(rgba(201,168,76,.33) 2px,transparent 2px),linear-gradient(90deg,rgba(201,168,76,.33) 2px,transparent 2px);
+  background-size:120px 120px;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.0),rgba(0,0,0,1) 25%,rgba(0,0,0,1) 60%,rgba(0,0,0,0));}
+.horizon{position:absolute;left:0;right:0;top:1180px;height:160px;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,.28),transparent 70%)}
+.p{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#ffe7a6 0%,rgba(201,168,76,.6) 40%,transparent 70%)}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.6) 100%);pointer-events:none}
+
+.scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 50%;opacity:0}
+.rig{position:absolute;inset:0;transform-style:preserve-3d}
+.t{position:absolute;left:60px;right:60px;text-align:center;transform-style:preserve-3d;backface-visibility:hidden}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:700;font-feature-settings:'lnum' 1;font-variant-numeric:lining-nums}
+.ital{font-style:italic;font-weight:500}
+.gold{color:var(--gold);background:linear-gradient(180deg,#F3DE9A 0%,#C9A84C 55%,#9B6820 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 0 rgba(60,38,8,.9)) drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+.label{font-size:30px;letter-spacing:9px;color:var(--gold-lt);font-weight:500}
+.body{font-size:44px;color:var(--muted);font-weight:400}
+
+/* logo */
+#logo{position:absolute;top:240px;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.logo-top{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;letter-spacing:10px;color:#B07A28;line-height:1}
+.logo-rule{width:240px;height:1px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);margin:6px 0}
+.logo-bottom{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;letter-spacing:14px;color:#C9A84C;line-height:1}
+
+/* extruded number */
+.ex{position:absolute;left:50%;top:0;transform-style:preserve-3d}
+.ex span{position:absolute;left:0;top:0;font-feature-settings:'lnum' 1;font-variant-numeric:lining-nums;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1;white-space:nowrap}
+
+/* cube */
+.cube{position:absolute;width:110px;height:110px;transform-style:preserve-3d;--o:1}
+.cube .f{position:absolute;inset:0;border:2px solid rgba(226,201,126,.9);background:rgba(27,43,74,.92);opacity:var(--o);
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 22px rgba(201,168,76,.35)}
+.cube .f svg{width:70%;height:70%;fill:var(--gold-lt)}
+.cube.hero .f{background:linear-gradient(145deg,#F3DE9A,#C9A84C 55%,#9B6820);border-color:#fff3c8;box-shadow:0 0 50px rgba(255,220,130,.8)}
+.cube.hero .f svg{fill:#1B2B4A}
+
+/* card */
+.card{position:absolute;transform-style:preserve-3d}
+.card .face,.panel .face,.step .face{position:absolute;inset:0;border-radius:22px;border:2px solid rgba(201,168,76,.7);
+  background:linear-gradient(150deg,rgba(36,55,92,.97),rgba(14,24,42,.97));box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 40px rgba(201,168,76,.12)}
+.card .edge{position:absolute;inset:0;border-radius:22px;background:#6b4a12}
+.icon{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+
+.stamp{position:absolute;border:7px solid #E2C97E;color:#E2C97E;font-family:'DM Sans';font-weight:700;letter-spacing:6px;
+  font-size:44px;padding:14px 28px;border-radius:10px;background:rgba(10,16,30,.55);white-space:nowrap}
+
+.step{position:absolute;left:110px;width:860px;height:190px;transform-style:preserve-3d}
+.step .face{display:flex;align-items:center;gap:34px;padding:0 44px}
+.num{font-feature-settings:'lnum' 1;font-variant-numeric:lining-nums;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:96px;line-height:1;width:110px}
+.steptxt{font-size:48px;font-weight:500;color:var(--white);line-height:1.15;text-align:left}
+
+.panel{position:absolute;left:100px;width:880px;height:150px;transform-style:preserve-3d;transform-origin:0 50%}
+.panel .face{display:flex;align-items:center;gap:30px;padding:0 40px;border-left:12px solid var(--gold)}
+.ptxt{font-size:46px;color:var(--muted);text-align:left}
+.ptxt b{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:56px;color:var(--gold-lt);letter-spacing:1px}
+
+.photo{position:absolute;left:50%;top:390px;width:560px;height:700px;margin-left:-280px;transform-style:preserve-3d}
+.photo .img{position:absolute;inset:0;border-radius:20px;background-size:cover;background-position:50% 18%;border:3px solid var(--gold);
+  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 60px rgba(201,168,76,.25)}
+.cta{position:absolute;left:50%;top:1330px;width:760px;height:96px;margin-left:-380px;border-radius:48px;
+  background:linear-gradient(180deg,#E9CF85,#C9A84C 60%,#9B6820);color:#14203a;font-weight:700;font-size:38px;
+  display:flex;align-items:center;justify-content:center;letter-spacing:1px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+</style></head>
+<body>
+<div id="stage">
+  <div class="layer" id="bgl"><div class="horizon"></div><div class="floor" id="floor"></div></div>
+  <div class="layer" id="pl" style="transform-style:preserve-3d"></div>
+
+  <!-- SCENE 1 -->
+  <div class="scene" id="s1"><div class="rig">
+    <div class="t label" id="s1a" style="top:430px">TEXAS EMPLOYMENT LAWYER</div>
+    <div class="ex" id="one" style="top:500px"></div>
+    <div class="t serif ital" id="s1b" style="top:1120px;font-size:84px">Texas harassment law</div>
+    <div class="t body" id="s1c" style="top:1230px">covers companies with just</div>
+    <div class="t serif gold" id="s1d" style="top:1295px;font-size:132px;line-height:1.1">ONE EMPLOYEE</div>
+  </div></div>
+
+  <!-- SCENE 2 -->
+  <div class="scene" id="s2"><div class="rig">
+    <div class="t serif" id="s2a" style="top:400px;font-size:80px">Most discrimination laws</div>
+    <div class="t body" id="s2b" style="top:505px">only cover employers with</div>
+    <div class="t serif gold" id="s2c" style="top:565px;font-size:130px;line-height:1.1">15+ EMPLOYEES</div>
+    <div class="t serif ital" id="s2d" style="top:390px;font-size:84px;color:var(--gold-lt)">But since 2021,</div>
+    <div class="t body" id="s2e" style="top:495px">Texas sexual harassment law covers</div>
+    <div class="t body" id="s2f" style="top:553px">employers with even</div>
+    <div class="t serif gold" id="s2g" style="top:610px;font-size:130px;line-height:1.1">ONE EMPLOYEE</div>
+    <div id="cubes" style="position:absolute;left:0;top:0;transform-style:preserve-3d"></div>
+  </div></div>
+
+  <!-- SCENE 3 -->
+  <div class="scene" id="s3"><div class="rig">
+    <div class="t body" id="s3a" style="top:400px">It can also hold</div>
+    <div class="t serif gold" id="s3b" style="top:455px;font-size:124px;line-height:1.1">INDIVIDUAL</div>
+    <div class="t serif gold" id="s3c" style="top:585px;font-size:124px;line-height:1.1">SUPERVISORS</div>
+    <div class="t serif ital" id="s3d" style="top:725px;font-size:76px">responsible.</div>
+    <div class="card" id="badge" style="left:230px;top:900px;width:620px;height:420px">
+      <div class="edge" style="transform:translateZ(-14px)"></div>
+      <div class="edge" style="transform:translateZ(-7px);background:#9B6820"></div>
+      <div class="face" style="display:flex;align-items:center;padding:0 46px;gap:40px">
+        <svg viewBox="0 0 160 160" width="170" height="170"><circle cx="80" cy="80" r="74" fill="rgba(201,168,76,.15)" stroke="#C9A84C" stroke-width="4"/>
+          <circle cx="80" cy="60" r="24" fill="#E2C97E"/><path d="M36 132 Q36 92 80 92 Q124 92 124 132Z" fill="#E2C97E"/><path d="M80 94 l-9 10 9 28 9-28z" fill="#1B2B4A"/></svg>
+        <div style="text-align:left">
+          <div class="label" style="font-size:26px;letter-spacing:6px">ROLE</div>
+          <div class="serif" style="font-size:66px;color:var(--white);line-height:1.05">Supervisor</div>
+          <div style="height:3px;width:250px;background:rgba(201,168,76,.5);margin:22px 0 14px"></div>
+          <div style="height:3px;width:200px;background:rgba(201,168,76,.3);margin-bottom:14px"></div>
+          <div style="height:3px;width:230px;background:rgba(201,168,76,.3)"></div>
+        </div>
+      </div>
+      <div class="stamp" id="stamp" style="left:120px;top:300px">HELD RESPONSIBLE</div>
+    </div>
+  </div></div>
+
+  <!-- SCENE 4 -->
+  <div class="scene" id="s4"><div class="rig">
+    <div class="t body" id="s4a" style="top:400px">Employers have to take</div>
+    <div class="t serif gold" id="s4b" style="top:455px;font-size:130px;line-height:1.1">PROMPT ACTION</div>
+    <div id="watch" style="position:absolute;left:405px;top:745px;width:270px;height:270px;transform-style:preserve-3d">
+      <svg viewBox="0 0 300 300" width="270" height="270" style="position:absolute;inset:0">
+        <rect x="128" y="8" width="44" height="26" rx="6" fill="#C9A84C"/>
+        <circle cx="150" cy="165" r="120" fill="rgba(27,43,74,.9)" stroke="#C9A84C" stroke-width="10"/>
+        <g stroke="#E2C97E" stroke-width="6" stroke-linecap="round">
+          <line x1="150" y1="60" x2="150" y2="80"/><line x1="255" y1="165" x2="235" y2="165"/><line x1="150" y1="270" x2="150" y2="250"/><line x1="45" y1="165" x2="65" y2="165"/></g>
+        <g id="hand"><line x1="150" y1="165" x2="150" y2="78" stroke="#F3DE9A" stroke-width="8" stroke-linecap="round"/></g>
+        <circle cx="150" cy="165" r="12" fill="#F3DE9A"/>
+      </svg>
+    </div>
+    <div class="panel" id="pn1" style="top:1070px"><div class="face">
+      <svg viewBox="0 0 60 60" width="64" height="64" class="icon"><circle cx="30" cy="30" r="26"/><path d="M17 31l9 9 18-20"/></svg>
+      <div class="ptxt">once they <b>KNOW</b></div></div></div>
+    <div class="panel" id="pn2" style="top:1250px"><div class="face">
+      <svg viewBox="0 0 60 60" width="64" height="64" class="icon"><circle cx="30" cy="30" r="26"/><path d="M17 31l9 9 18-20"/></svg>
+      <div class="ptxt">or <b>SHOULD HAVE KNOWN</b></div></div></div>
+  </div></div>
+
+  <!-- SCENE 5 -->
+  <div class="scene" id="s5"><div class="rig">
+    <div class="t serif ital" id="s5a" style="top:400px;font-size:86px">If it's happening to you</div>
+    <div class="t label" id="s5b" style="top:520px">DO THIS</div>
+    <div class="step" id="st1" style="top:610px"><div class="face" style="position:absolute;inset:0">
+      <div class="num gold">01</div>
+      <svg viewBox="0 0 64 64" width="76" height="76" class="icon"><path d="M14 6h26l12 12v40H14z"/><path d="M40 6v12h12"/><path d="M22 30h22M22 39h22M22 48h14"/></svg>
+      <div class="steptxt">Report it<br>in writing</div></div></div>
+    <div class="step" id="st2" style="top:840px"><div class="face" style="position:absolute;inset:0">
+      <div class="num gold">02</div>
+      <svg viewBox="0 0 64 64" width="76" height="76" class="icon"><path d="M20 14h28v44H20z"/><path d="M14 50V6h28"/><path d="M27 28h14M27 37h14M27 46h10"/></svg>
+      <div class="steptxt">Keep copies</div></div></div>
+    <div class="step" id="st3" style="top:1070px"><div class="face" style="position:absolute;inset:0">
+      <div class="num gold">03</div>
+      <svg viewBox="0 0 64 64" width="76" height="76" class="icon"><rect x="8" y="12" width="48" height="44" rx="5"/><path d="M8 24h48M20 6v12M44 6v12"/><path d="M18 34h6M30 34h6M42 34h6M18 45h6M30 45h6"/></svg>
+      <div class="steptxt">Note dates<br>&amp; witnesses</div></div></div>
+  </div></div>
+
+  <!-- SCENE 6 -->
+  <div class="scene" id="s6"><div class="rig">
+    <div style="position:absolute;inset:0;perspective:1400px"><div class="photo" id="photo"><div class="img" style="background-image:url('../ChatGPT%20Image%20Jul%2010%2C%202026%2C%2001_01_53%20PM.png')"></div></div></div>
+    <div class="t serif" id="s6a" style="top:1110px;font-size:84px">I'm Evan Lange</div>
+    <div class="t body" id="s6b" style="top:1215px;font-size:38px;line-height:1.3">Owner of one of Texas's top-rated<br>employment law firms</div>
+    <div class="cta" id="cta">Contact Us for a Consultation</div>
+    <div class="t" id="s6c" style="top:1450px;font-size:40px;color:var(--gold-lt);font-weight:500;letter-spacing:2px">+1 (713) 979-9276</div>
+    <div class="t label" id="s6d" style="top:1520px;font-size:30px">SAVE · SHARE · FOLLOW</div>
+  </div></div>
+
+  <div id="logo"><span class="logo-top">THE LANGE</span><div class="logo-rule"></div><span class="logo-bottom">FIRM</span></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eback=x=>{x=clamp(x);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ein=x=>Math.pow(clamp(x),3);
+const pr=(t,a,d)=>clamp((t-a)/d);
+
+/* extruded "1" */
+(function(){const ex=$('one');const N=26;let h='';
+  for(let i=N;i>=0;i--){const k=i/N;
+    const col=i===0?'':`color:rgb(${Math.round(lerp(150,70,k))},${Math.round(lerp(100,45,k))},${Math.round(lerp(30,10,k))})`;
+    const st=i===0?`background:linear-gradient(180deg,#FFF0B8,#E2C97E 35%,#C9A84C 65%,#9B6820);-webkit-background-clip:text;-webkit-text-fill-color:transparent;`:col;
+    h+=`<span style="font-size:620px;transform:translateX(-50%) translateZ(${-i*3}px);${st}">1</span>`;}
+  ex.innerHTML=h;})();
+
+/* cubes 5x3 */
+const person='<svg viewBox="0 0 100 100"><circle cx="50" cy="32" r="17"/><path d="M18 92 Q18 56 50 56 Q82 56 82 92Z"/></svg>';
+const cubes=[];(function(){const c=$('cubes');
+  for(let i=0;i<15;i++){const d=document.createElement('div');d.className='cube'+(i===7?' hero':'');
+    const s=55;const faces=[`translateZ(${s}px)`,`rotateY(180deg) translateZ(${s}px)`,`rotateY(90deg) translateZ(${s}px)`,`rotateY(-90deg) translateZ(${s}px)`,`rotateX(90deg) translateZ(${s}px)`,`rotateX(-90deg) translateZ(${s}px)`];
+    d.innerHTML=faces.map((f,j)=>`<div class="f" style="transform:${f}">${j<4?person:''}</div>`).join('');
+    c.appendChild(d);cubes.push(d);} })();
+
+/* particles */
+const parts=[];(function(){const L=$('pl');let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<90;i++){const d=document.createElement('div');d.className='p';L.appendChild(d);
+    parts.push({d,x:r()*1400-160,y:r()*2200,z:r()*1600-1200,s:0.5+r()*1.6,v:20+r()*50,ph:r()*6.28});}})();
+
+const SC=[['s1',0,6.6],['s2',6.6,15.6],['s3',15.6,21.6],['s4',21.6,27.6],['s5',27.6,34.4],['s6',34.4,41]];
+
+function flipIn(el,t,a,d=0.7,dist=70){const e=eo(pr(t,a,d));
+  el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dist}px) rotateX(${(1-e)*-85}deg)`;}
+function flipOut(el,t,a,d=0.5){const e=ein(pr(t,a,d));if(e<=0)return;
+  el.style.opacity=Math.min(+el.style.opacity||1,1-e);el.style.transform+=` translateY(${-e*60}px) rotateX(${e*85}deg)`;}
+
+function render(t){
+  /* background */
+  $('floor').style.backgroundPosition=`0px ${t*110}px`;
+  for(const p of parts){const y=((p.y-t*p.v)%2200+2200)%2200-100;const x=p.x+Math.sin(t*.5+p.ph)*30;
+    p.d.style.transform=`translate3d(${x}px,${y}px,${p.z}px) scale(${p.s})`;p.d.style.opacity=0.35+0.45*Math.sin(t*1.3+p.ph)**2;}
+
+  /* scene envelopes: fly-through camera */
+  for(let i=0;i<SC.length;i++){const [id,a,b]=SC[i];const el=$(id);
+    const en=i===0?1:eo(pr(t,a-.15,.7)), ex=i===SC.length-1?0:ein(pr(t,b-.55,.55));
+    const op=Math.min(en,1-ex);el.style.opacity=op;el.style.visibility=op<=0.001?'hidden':'visible';
+    const z=(1-en)*-700+ex*650;
+    const ry=Math.sin(t*.45+i)*5, rx=Math.cos(t*.38+i)*3;
+    el.firstElementChild.style.transform=`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;}
+
+  /* S1 */
+  flipIn($('s1a'),t,.1);
+  {const e=eo(pr(t,0,1.4));const ry=t<1.4?lerp(-120,0,e):Math.sin((t-1.4)*1.1)*24;
+   $('one').style.transform=`translateY(${(1-e)*-120}px) scale(${lerp(.55,1,e)}) rotateY(${ry}deg) rotateX(${Math.sin(t*.8)*6}deg)`;}
+  flipIn($('s1b'),t,.6);flipIn($('s1c'),t,1.0);
+  {const e=eback(pr(t,1.35,.8));const el=$('s1d');el.style.opacity=clamp(pr(t,1.35,.3));
+   el.style.transform=`translateZ(${(1-e)*500}px) scale(${1+0.04*Math.sin(t*3)*clamp(pr(t,2.2,.5))})`;}
+
+  /* S2 */
+  flipIn($('s2a'),t,6.8);flipIn($('s2b'),t,7.1);
+  {const e=eback(pr(t,7.4,.7));const el=$('s2c');el.style.opacity=clamp(pr(t,7.4,.3));el.style.transform=`translateZ(${(1-e)*500}px)`;}
+  for(const id of ['s2a','s2b','s2c'])flipOut($(id),t,11.0);
+  flipIn($('s2d'),t,11.4);flipIn($('s2e'),t,11.75);flipIn($('s2f'),t,12.0);
+  {const e=eback(pr(t,12.3,.7));const el=$('s2g');el.style.opacity=clamp(pr(t,12.3,.3));el.style.transform=`translateZ(${(1-e)*500}px)`;}
+  cubes.forEach((c,i)=>{const col=i%5,row=Math.floor(i/5);
+    const bx=540-55+(col-2)*165, by=1150-55+(row-1)*165;
+    const ap=eback(pr(t,7.6+i*.09,.7));
+    let x=bx,y=by-(1-ap)*700,z=(1-ap)*-400,o=clamp(pr(t,7.6+i*.09,.25)),sc=1;
+    let rx=-18+Math.sin(t*.9+i)*8, ry=25+t*28+i*9;
+    if(i!==7){const f=ein(pr(t,11.2+((i*37)%15)*.04,1.0));y+=f*1500;rx+=f*220;ry+=f*160;z+=f*-200;o*=1-clamp(pr(t,11.6+((i*37)%15)*.04,.6));}
+    else{const g=eback(pr(t,11.9,1.0));x=lerp(bx,540-55,g);y=lerp(by,1250-55,g);sc=lerp(1,2.6,g);ry=25+t*28+i*9+g*0;}
+    c.style.setProperty('--o',o);
+    c.style.transform=`translate3d(${x}px,${y}px,${z}px) scale(${sc}) rotateX(${rx}deg) rotateY(${ry}deg)`;});
+
+  /* S3 */
+  flipIn($('s3a'),t,15.8);
+  {for(const [id,a] of [['s3b',16.05],['s3c',16.3]]){const e=eback(pr(t,a,.7));const el=$(id);el.style.opacity=clamp(pr(t,a,.3));el.style.transform=`translateZ(${(1-e)*500}px)`;}}
+  flipIn($('s3d'),t,16.7);
+  {const e=eo(pr(t,16.4,1.3));const ry=lerp(-95,0,e)+Math.sin((t-16)*1.2)*12*clamp(pr(t,17.7,.5));
+   $('badge').style.opacity=clamp(pr(t,16.4,.3));
+   $('badge').style.transform=`translateY(${(1-e)*200}px) rotateY(${ry}deg) rotateX(${8+Math.sin(t)*5}deg)`;
+   const s=pr(t,17.9,.35);const st=$('stamp');st.style.opacity=clamp(s*3);
+   st.style.transform=`translateZ(${30+(1-eo(s))*600}px) rotate(-10deg) scale(${lerp(2.2,1,eo(s))})`;}
+
+  /* S4 */
+  flipIn($('s4a'),t,21.8);
+  {const e=eback(pr(t,22.05,.7));const el=$('s4b');el.style.opacity=clamp(pr(t,22.05,.3));el.style.transform=`translateZ(${(1-e)*500}px)`;}
+  {const e=eo(pr(t,22.4,1.0));$('watch').style.opacity=clamp(pr(t,22.4,.3));
+   $('watch').style.transform=`scale(${lerp(.4,1,e)}) rotateY(${lerp(180,0,e)+Math.sin(t*1.4)*18}deg)`;
+   const spin=(t-22.4)*360*1.6;$('hand').setAttribute('transform',`rotate(${t<22.4?0:spin} 150 165)`);}
+  for(const [id,a] of [['pn1',23.3],['pn2',24.4]]){const e=eback(pr(t,a,.9));const el=$(id);
+    el.style.opacity=clamp(pr(t,a,.25));el.style.transform=`rotateY(${lerp(-100,0,e)}deg) translateZ(${Math.sin(t*1.2+a)*12}px)`;}
+
+  /* S5 */
+  flipIn($('s5a'),t,27.8);flipIn($('s5b'),t,28.15);
+  [['st1',28.6],['st2',29.7],['st3',30.8]].forEach(([id,a],k)=>{const e=eo(pr(t,a,.9));const el=$(id);
+    el.style.opacity=clamp(pr(t,a,.3));
+    el.style.transform=`translateZ(${lerp(-1800,0,e)}px) rotateX(${lerp(60,0,e)}deg) rotateY(${Math.sin(t*1.1+k)*7}deg)`;});
+
+  /* S6 */
+  {const e=eo(pr(t,34.4,1.2));$('photo').style.transform=`translateZ(${lerp(-900,0,e)}px) rotateY(${lerp(35,0,e)+Math.sin(t*.9)*7}deg) rotateX(${Math.cos(t*.7)*4}deg)`;}
+  flipIn($('s6a'),t,35.1);flipIn($('s6b'),t,35.5);
+  {const e=eback(pr(t,36.0,.7));const el=$('cta');el.style.opacity=clamp(pr(t,36.0,.3));
+   el.style.transform=`translateZ(${(1-e)*400}px) scale(${1+0.025*Math.sin((t-36)*4)*clamp(pr(t,37,.3))})`;}
+  flipIn($('s6c'),t,36.5);flipIn($('s6d'),t,37.0);
+
+  /* logo */
+  $('logo').style.opacity=clamp(pr(t,0,.6));
+}
+window.render=render;
+</script>
+</body></html>
