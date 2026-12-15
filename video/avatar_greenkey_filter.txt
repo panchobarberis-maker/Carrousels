@@ -1,0 +1,1 @@
+scale=486:864,format=rgba,geq=r='r(X,Y)':g='min(g(X,Y),max(r(X,Y),b(X,Y))+6)':b='b(X,Y)':a='255*clip(1-((g(X,Y)-max(r(X,Y),b(X,Y)))-16)/28,0,1)*clip(X/70,0,1)'
