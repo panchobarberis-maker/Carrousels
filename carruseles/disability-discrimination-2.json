@@ -1,0 +1,32 @@
+{
+ "cover": {
+  "title": "Disability Discrimination",
+  "subtitle": "You should not have to choose between your health and your job.",
+  "photo": "EVAN LANGE/assets/evan-meeting.jpg"
+ },
+ "situation": {
+  "label": "THE SITUATION",
+  "text": "You were diagnosed with a chronic condition and asked your employer for a small schedule adjustment.",
+  "note": "They said no, and then made your work life increasingly difficult.",
+  "photo": "EVAN LANGE/assets/evan-writing.jpg"
+ },
+ "point": {
+  "label": "THE PATTERN",
+  "title": "Now your reviews are slipping, you're on a performance plan, and it feels like they're building a case to let you go.",
+  "note": "",
+  "photo": "EVAN LANGE/assets/evan-phone.jpg"
+ },
+ "evidence": {
+  "label": "THE LAW",
+  "title": "Texas employers are required by law to provide reasonable accommodations for employees with disabilities.",
+  "note": "A flexible schedule or modified duties may qualify. Refusing without cause is illegal.",
+  "photo": "EVAN LANGE/assets/evan-desk.jpg"
+ },
+ "cta": {
+  "label": "WE CAN HELP",
+  "title": "The Lange Firm helps Texas workers protect their rights.",
+  "note": "Contact us for a consultation.",
+  "button": "CONTACT US TODAY",
+  "photo": "EVAN LANGE/assets/evan-signing.jpg"
+ }
+}
